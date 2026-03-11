@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ profile.name }} | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar card">
+      <a class="brand" href="#home">{{ profile.name }}</a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section id="home" class="hero card">
+      <p class="eyebrow">Portfolio Landing Page</p>
+      <h1>{{ profile.name }}</h1>
+      <p class="role">{{ profile.role }}</p>
+      <p class="summary">{{ profile.summary }}</p>
+      <div class="contact-row">
+        <a href="mailto:{{ profile.email }}">Email</a>
+        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="cta" href="{{ url_for('resume') }}">Download Resume</a>
+      </div>
+    </section>
+
+    <section id="projects" class="card projects">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        {% for project in profile.projects %}
+          <article class="project-item">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            <p class="stack">{{ project.stack }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Education</h2>
+        <p class="title">{{ profile.education.degree }}</p>
+        <p>{{ profile.education.institute }}</p>
+        <p>{{ profile.education.duration }}</p>
+        <p>CGPA: {{ profile.education.cgpa }}</p>
+      </article>
+
+      <article class="card" id="skills">
+        <h2>Skills</h2>
+        {% for category, values in profile.skills.items() %}
+          <h3>{{ category }}</h3>
+          <ul>
+            {% for value in values %}
+              <li>{{ value }}</li>
+            {% endfor %}
+          </ul>
+        {% endfor %}
+      </article>
+
+      <article class="card">
+        <h2>Certifications</h2>
+        <ul>
+          {% for cert in profile.certifications %}
+            <li>{{ cert }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+
+      <article class="card" id="contact">
+        <h2>Contact</h2>
+        <p>{{ profile.location }}</p>
+        <p>{{ profile.phone }}</p>
+        <p>{{ profile.email }}</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
